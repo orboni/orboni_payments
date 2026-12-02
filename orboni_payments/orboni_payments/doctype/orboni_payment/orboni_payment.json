@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "autoname": "field:payment_request",
+ "creation": "2026-12-02 10:00:00.000000",
+ "description": "Orboni's payment pages of a Payment Request and how far its payment got. Written by the app only.",
+ "doctype": "DocType",
+ "documentation": "https://orboni.com/docs/erpnext",
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_request",
+  "session_id",
+  "step",
+  "payment_entry",
+  "column_break_main",
+  "amount",
+  "currency",
+  "attempt",
+  "expires_at",
+  "next_check",
+  "history_section",
+  "sessions",
+  "states",
+  "checks",
+  "events",
+  "said",
+  "token",
+  "instance_key",
+  "site_key",
+  "base_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "payment_request",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Payment Request",
+   "options": "Payment Request",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "session_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Current session",
+   "read_only": 1
+  },
+  {
+   "description": "How far the payment got, and the session that paid it: paying, paid, reversing, reversed, or manual (arrived, left to the accountant to record).",
+   "fieldname": "step",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Step",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_entry",
+   "fieldtype": "Link",
+   "label": "Payment Entry",
+   "options": "Payment Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The current session's amount, in the currency's smallest unit.",
+   "fieldname": "amount",
+   "fieldtype": "Data",
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attempt",
+   "fieldtype": "Int",
+   "label": "Sessions made",
+   "read_only": 1
+  },
+  {
+   "description": "Unix time.",
+   "fieldname": "expires_at",
+   "fieldtype": "Int",
+   "label": "Current session expires",
+   "read_only": 1
+  },
+  {
+   "description": "Unix time of the next read-back; 0 for none.",
+   "fieldname": "next_check",
+   "fieldtype": "Int",
+   "label": "Next check",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "sessions",
+   "fieldtype": "Long Text",
+   "label": "Sessions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "states",
+   "fieldtype": "Long Text",
+   "label": "Last state of each session",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checks",
+   "fieldtype": "Long Text",
+   "label": "Checks due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Long Text",
+   "label": "Webhook events taken",
+   "read_only": 1
+  },
+  {
+   "fieldname": "said",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Said",
+   "read_only": 1
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "instance_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Instance key",
+   "read_only": 1
+  },
+  {
+   "description": "The site's own key when the Payment Request was submitted, in each of its sessions' metadata.",
+   "fieldname": "site_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Site key",
+   "read_only": 1
+  },
+  {
+   "description": "The site's address when the Payment Request was submitted: its payment pages send the customer back there.",
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Site address",
+   "length": 255,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-02 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Orboni Payments",
+ "name": "Orboni Payment",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "read_only": 1,
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "payment_request"
+}

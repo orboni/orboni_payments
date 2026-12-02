@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "description": "Orboni's keys for crypto payments of Payment Requests",
+ "doctype": "DocType",
+ "documentation": "https://orboni.com/docs/erpnext",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "keys_section",
+  "secret_key",
+  "webhook_secret",
+  "webhook_section",
+  "webhook_url",
+  "logging_section",
+  "debug_log"
+ ],
+ "fields": [
+  {
+   "description": "From the Orboni dashboard, Developers: sk_live_… takes real payments, sk_test_… test ones.",
+   "fieldname": "keys_section",
+   "fieldtype": "Section Break",
+   "label": "API keys"
+  },
+  {
+   "description": "Starts with sk_live_ or sk_test_.",
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret key",
+   "length": 255
+  },
+  {
+   "description": "Starts with whsec_. Shown once, when you add the webhook address below in the Orboni dashboard.",
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook signing secret",
+   "length": 255
+  },
+  {
+   "fieldname": "webhook_section",
+   "fieldtype": "Section Break",
+   "label": "Webhook"
+  },
+  {
+   "description": "Add this address in the Orboni dashboard, Developers, Webhooks. Without it a payment is still recorded, later: each payment page is read back 10 minutes after it opens and up to 25 hours after it closes, and a payment on its way or held for your review every few hours for up to 14 days.",
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logging_section",
+   "fieldtype": "Section Break",
+   "label": "Troubleshooting"
+  },
+  {
+   "default": "0",
+   "description": "Writes each payment step to logs/orboni_payments.log. Keys are never written.",
+   "fieldname": "debug_log",
+   "fieldtype": "Check",
+   "label": "Debug log"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-02 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Orboni Payments",
+ "name": "Orboni Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
