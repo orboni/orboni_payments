@@ -10,7 +10,14 @@ Frappe 16, ERPNext 16 and the [payments](https://github.com/frappe/payments) app
 
 ## Install
 
-Until the app is listed on the Frappe Marketplace:
+From the Frappe Marketplace, on a Pilot bench: add **Orboni Payments** from the Admin UI's Marketplace, or
+
+```bash
+pilot get-app orboni_payments
+pilot install-app your-site orboni_payments
+```
+
+ERPNext and the payments app come with it. On a bench without Pilot, with ERPNext and the payments app installed:
 
 ```bash
 bench get-app https://github.com/orboni/orboni_payments
