@@ -4,7 +4,6 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from payments.utils import create_payment_gateway
 
 from orboni_payments import money
 from orboni_payments.checkout import pay_link, webhook_address
@@ -34,6 +33,10 @@ class OrboniSettings(Document):
 			frappe.throw(_("The webhook signing secret starts with whsec_. Orboni shows it once, when you add the webhook address."))
 
 	def on_update(self):
+		# The payments app's, imported here: the Marketplace's check resolves a new app's module-level
+		# imports on a bench without the apps it depends on.
+		from payments.utils import create_payment_gateway
+
 		# The gateway in ERPNext's list; the merchant adds its Payment Gateway Account.
 		create_payment_gateway(GATEWAY, settings="Orboni Settings")
 
