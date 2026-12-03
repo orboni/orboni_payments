@@ -987,14 +987,26 @@ def _back_off(since: int, longest: int) -> int:
 
 def check_again(pr_name: str) -> None:
 	"""Another read-back soon, after one that could not be done; further apart the longer ago the page
-	ended, for three days. Then a step still unfinished is left to the accountant, said once."""
+	ended, for three days, or for 14 while a payment is watched (_watched()): a read that fails on the
+	fifth day must not end the watch, since keep_watching() schedules only after a read that worked.
+	Then a step still unfinished is left to the accountant, said once."""
 	row = record(pr_name)
 	now = int(time.time())
 	since = now - cint(row.expires_at)
 	if since < CHECK_AGAIN_DAYS * 86400:
 		_add_check(pr_name, now + _back_off(since, 86400))
+	elif since < WATCH_DAYS * 86400 and _watched(pr_name, row):
+		_add_check(pr_name, now + _back_off(since, WATCH_LONGEST * 60))
 	elif unfinished(row):
 		_say_gave_up(pr_name, row)
+
+
+def _watched(pr_name: str, row) -> bool:
+	"""A page of the Payment Request last read with money on its way, held for review or part paid
+	while open, and the Payment Request still waiting: what keep_watching() reads back for 14 days."""
+	if not any(on_its_way_state(state) for state in states(row).values()):
+		return False
+	return frappe.db.get_value("Payment Request", pr_name, "status") in WAITING
 
 
 def _say_gave_up(pr_name: str, row) -> None:
